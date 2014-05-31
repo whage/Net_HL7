@@ -23,8 +23,8 @@
     },
     "type": "library",
     "require": {
-        "pear/pear_exception": "dev-master",
-        "pear/net_socket": "dev-trunk"
+        "pear/pear_exception": "master",
+        "pear/net_socket": "trunk"
     },
     "require-dev": {
         "phpunit/phpunit": "*"
