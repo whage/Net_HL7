@@ -23,10 +23,20 @@
     },
     "type": "library",
     "require": {
-        "pear/pear_exception": "master",
-        "pear/net_socket": "trunk"
+        "pear/pear_exception": "dev-master",
+        "pear/net_socket": "dev-trunk"
     },
     "require-dev": {
         "phpunit/phpunit": "*"
-    }
+    },
+    "repositories": [
+        {
+            "type": "git",
+            "url" : "https://github.com/pear/PEAR_Exception.git"
+        },
+        {
+            "type": "git",
+            "url": "https://github.com/pear/Net_Socket.git"
+        }    
+    ]
 }
