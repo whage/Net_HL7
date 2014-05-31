@@ -28,15 +28,5 @@
     },
     "require-dev": {
         "phpunit/phpunit": "*"
-    },
-    "repositories": [
-        {
-            "type": "git",
-            "url" : "https://github.com/pear/PEAR_Exception.git"
-        },
-        {
-            "type": "git",
-            "url": "https://github.com/pear/Net_Socket.git"
-        }
-    ]
+    }
 }
