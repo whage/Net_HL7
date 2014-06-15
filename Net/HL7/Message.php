@@ -550,4 +550,18 @@ class Net_HL7_Message {
         return $fldStr;
     }
 
+    public function getTAJNumber() {
+        $PID = $this->getSegmentsByName("PID");
+        return $PID[0]->_fields[19];
+    }
+
+    public function getFormName() {
+        $OBR = $this->getSegmentsByName("OBR");
+        return $OBR[0]->_fields[4][1];
+    }
+
+    public function getKBAIdentifier() {
+        $PID = $this>getSegmentsByName("PID");
+        return $PID[0]->_fields[3];
+    }
 }
