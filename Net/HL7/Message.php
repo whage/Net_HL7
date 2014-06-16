@@ -561,7 +561,7 @@ class Net_HL7_Message {
     }
 
     public function getKBAIdentifier() {
-        $PID = $this>getSegmentsByName("PID");
+        $PID = $this->getSegmentsByName("PID");
         return $PID[0]->_fields[3];
     }
 }
