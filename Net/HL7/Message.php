@@ -557,11 +557,16 @@ class Net_HL7_Message {
 
     public function getFormName() {
         $OBR = $this->getSegmentsByName("OBR");
-        return $OBR[0]->_fields[4][1];
+        return $OBR[0]->_fields[4][0];
     }
 
     public function getKBAIdentifier() {
         $PID = $this->getSegmentsByName("PID");
         return $PID[0]->_fields[3];
+    }
+
+    public function getInputNameFromOBXSegment($segmentIndex) {
+        $OBX = $this->getSegmentsByName("OBX");
+        return $OBX[$segmentIndex]->_fields[3][0];
     }
 }
