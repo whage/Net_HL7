@@ -569,4 +569,13 @@ class Net_HL7_Message {
         $OBX = $this->getSegmentsByName("OBX");
         return $OBX[$segmentIndex]->_fields[3][0];
     }
+
+    public function getInputNamesForAllOBXSegments() {
+        $OBX = $this->getSegmentsByName("OBX");
+        $names = array_map(function($i) {
+            return $i->_fields[3][0];
+        }, $OBX);
+        
+        return $names;
+    }
 }
