@@ -578,4 +578,71 @@ class Net_HL7_Message {
         
         return $names;
     }
+
+    public function getDateOfBirth() {
+        $PID = $this->getSegmentsByName("PID");
+        return $PID[0]->_fields[7];
+    }
+
+    public function getSex() {
+        $PID = $this->getSegmentsByName("PID");
+        $sexCode = $PID[0]->_fields[8];
+        if ($sexCode === 'M') {
+            return 0;
+        }
+        return 1;
+    }
+
+    public function getSurname() {
+        $PID = $this->getSegmentsByName("PID");
+        return $PID[0]->_fields[5][0];
+    }
+
+    public function getForename() {
+        $PID = $this->getSegmentsByName("PID");
+        return $PID[0]->_fields[5][1];
+    }
+
+    public function getFullName() {
+        return $this->getSurname() . " " . $this->getForename();
+    }
+
+    public function getPostalCode() {
+        $PID = $this->getSegmentsByName("PID");
+        return $PID[0]->_fields[11][3];
+    }
+
+    public function getCity() {
+        $PID = $this->getSegmentsByName("PID");
+        return $PID[0]->_fields[11][2];
+    }
+
+    public function getStreet() {
+        $PID = $this->getSegmentsByName("PID");
+        return $PID[0]->_fields[11][0];
+    }
+
+    public function getPhone() {
+        $PID = $this->getSegmentsByName("PID");
+        return $PID[0]->_fields[13];
+    }
+
+    public function getMothersSurname() {
+        $PID = $this->getSegmentsByName("PID");
+        return explode(' ', $PID[0]->_fields[6], 2)[0];
+    }
+
+    public function getMothersForename() {
+        $PID = $this->getSegmentsByName("PID");
+        return explode(' ', $PID[0]->_fields[6], 2)[1];
+    }
+
+    public function getHealthState() { // dead or alive
+        $PID = $this->getSegmentsByName("PID");
+        $code = $PID[0]->_fields[30];
+        if ($code === 'Y') {
+            return '0';
+        }
+        return '1';
+    }
 }
