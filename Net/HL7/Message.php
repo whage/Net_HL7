@@ -619,7 +619,24 @@ class Net_HL7_Message {
 
     public function getStreet() {
         $PID = $this->getSegmentsByName("PID");
-        return $PID[0]->_fields[11][0];
+        $fullStreet = $PID[0]->_fields[11][0];
+        $addressParts = explode(' ', $fullStreet); // split at spaces
+        array_pop($addressParts);
+        return implode(' ', $addressParts);
+    }
+
+    public function getStreetNumber() {
+        $PID = $this->getSegmentsByName("PID");
+        $fullStreet = $PID[0]->_fields[11][0];
+        $addressParts = explode(' ', $fullStreet); // split at spaces
+        return end($addressParts);
+    }
+
+    public function getFullAddress() {
+        $PID = $this->getSegmentsByName("PID");
+        $fullAddress = $PID[0]->_fields[11];
+        return 
+            "{$PID[0]->_fields[11][3]} {$PID[0]->_fields[11][2]} {$PID[0]->_fields[11][0]}";
     }
 
     public function getPhone() {
