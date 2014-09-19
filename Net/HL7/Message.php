@@ -595,12 +595,12 @@ class Net_HL7_Message {
 
     public function getSurname() {
         $PID = $this->getSegmentsByName("PID");
-        return $PID[0]->_fields[5][0];
+        return ucwords(mb_strtolower($PID[0]->_fields[5][0], mb_detect_encoding($PID[0]->_fields[5][0])));
     }
 
     public function getForename() {
         $PID = $this->getSegmentsByName("PID");
-        return $PID[0]->_fields[5][1];
+        return ucwords(mb_strtolower($PID[0]->_fields[5][1], mb_detect_encoding($PID[0]->_fields[5][1])));
     }
 
     public function getFullName() {
@@ -661,5 +661,10 @@ class Net_HL7_Message {
             return '0';
         }
         return '1';
+    }
+
+    public function getTimeCreated() {
+        $MSH = $this->getSegmentsByName('MSH');
+        return $MSH[0]->_fields[7];
     }
 }
