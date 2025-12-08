@@ -11,12 +11,12 @@
             "Net": "./"
         }
     },
-    "description": "More info available on: http://pear.php.net/package/Net_HL7",
+    "description": "Fork of https://github.com/pear/Net_HL7",
     "include-path": [
         "./"
     ],
     "license": "PHP License, see http://www.php.net/license/3_0.txt",
-    "name": "pear/net_hl7",
+    "name": "whage/net_hl7",
     "support": {
         "issues": "http://pear.php.net/bugs/search.php?cmd=display&package_name[]=Net_HL7",
         "source": "https://github.com/pear/Net_HL7"
