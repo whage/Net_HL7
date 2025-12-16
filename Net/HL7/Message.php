@@ -133,8 +133,7 @@ class Net_HL7_Message {
             // Check whether field separator is repeated after 4 control characters
             //
             if ($fldSep != $fldSepCtrl) {
-
-                trigger_error("Not a valid message: field separator invalid", E_USER_ERROR);
+                throw new Exception("Not a valid message: field separator invalid");
             }
 
             // Set field separator based on control segment
